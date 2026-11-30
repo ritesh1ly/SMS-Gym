@@ -1,0 +1,202 @@
+# Epic breakdown of initiative-sms-gym-platform. Table order is build order.
+# Source: PRD §8.1 epic map (adopted verbatim; one ordering change – epic 5 notifications before epic 6 members – pending approval).
+# MVP = epics 1–17 · Release 1.5 = epics 18–24 · Phase 2 = epic 25.
+
+[[epic]]
+id = 1
+slug = "epic-engineering-foundation"
+title = "Engineering foundation (EPIC-00)"
+description = "A trunk-based monorepo builds, tests, scans and deploys the modulith, gateway and one zone to dev, and spikes S-3, S-4 and S-5 have answers."
+covers = ["R1"]
+
+[[epic]]
+id = 2
+slug = "epic-identity-rbac-audit"
+title = "Identity, RBAC and audit (EPIC-01)"
+description = "Staff sign in with MFA where required, act only within their permissions, locations and approval limits, and every sensitive action is in the tamper-evident audit log."
+covers = ["R2"]
+after = [{ epic = 1, needs = "monorepo, CI gates, Keycloak realm, modulith skeleton, gateway login (S-3, S-5)" }]
+
+[[epic]]
+id = 3
+slug = "epic-tenant-config"
+title = "Tenant, location, facility and configuration (EPIC-02)"
+description = "An Owner sets up tenant, locations, facilities and zones, and changes effective-dated, validated configuration with the source level visible."
+covers = ["R3"]
+after = [{ epic = 2, needs = "principal, permissions and audit API" }]
+
+[[epic]]
+id = 4
+slug = "epic-licensing"
+title = "Platform packaging and licensing (EPIC-20)"
+description = "The vendor licenses lines and add-ons per location, and every API, menu and job obeys the three-gate rule and licence states; edge snapshots apply licence changes from epic 11."
+covers = ["R4"]
+after = [{ epic = 2, needs = "platform roles and audit" }, { epic = 3, needs = "tenants, locations, facilities and capability enablement storage" }]
+
+[[epic]]
+id = 5
+slug = "epic-notifications-otp"
+title = "Notifications and OTP (EPIC-10)"
+description = "Purpose-bound OTPs and event-driven messages reach people by WhatsApp, DLT SMS, e-mail or push within consent, quiet hours and throttles."
+covers = ["R5"]
+after = [{ epic = 3, needs = "tenant templates and configuration resolver" }]
+
+[[epic]]
+id = 6
+slug = "epic-members-consent"
+title = "Customer/member registration and consent (EPIC-03)"
+description = "A receptionist or the member registers a customer with a verified mobile, consents, guardian consent for minors and duplicate checks, and members can export or erase their data."
+covers = ["R6"]
+after = [{ epic = 4, needs = "capability gate for member features" }, { epic = 5, needs = "OTP issue/verify/consume API" }]
+
+[[epic]]
+id = 7
+slug = "epic-catalogue-plans"
+title = "Catalogue, plans and entitlements (EPIC-04)"
+description = "An Owner publishes versioned plans, bundles, entitlements and arena rate cards that can be sold only at locations licensed for them."
+covers = ["R7"]
+after = [{ epic = 4, needs = "licence check for bundle sellability" }]
+
+[[epic]]
+id = 8
+slug = "epic-billing-payments"
+title = "Billing and payments (EPIC-09)"
+description = "Every sale is paid by cash, UPI, card or link, invoiced with GST under the right series, refunded with credit notes and reconciled with the gateway."
+covers = ["R8"]
+after = [{ epic = 6, needs = "customers" }, { epic = 7, needs = "prices and tax codes" }]
+
+[[epic]]
+id = 9
+slug = "epic-subscriptions"
+title = "Subscription lifecycle and extension ledger (EPIC-05)"
+description = "A sold plan becomes a subscription whose end date is always derived from its ledger and hard cap, covering stacking, upgrades, goodwill, compensation, family, day-pack and day-wallet."
+covers = ["R9"]
+after = [{ epic = 7, needs = "plans and entitlements" }, { epic = 8, needs = "PaymentCaptured event and orders" }]
+
+[[epic]]
+id = 10
+slug = "epic-devices-edge"
+title = "Biometric and device integration (EPIC-06)"
+description = "A branch edge gateway talks ADMS to eSSL/ZKTeco terminals, enrols members, holds the access snapshot offline for 24 h, and the simulator replays every BRD 5.3 case; spike S-1 sets the decision mode."
+covers = ["R10"]
+after = [{ epic = 1, needs = "libs/access-rules and libs/device-protocol modules, edge mTLS ingress" }, { epic = 6, needs = "customers and biometric consent" }]
+
+[[epic]]
+id = 11
+slug = "epic-access-control"
+title = "Access control and attendance (EPIC-07)"
+description = "Every scan is decided in the BRD order per zone in under a second, the desk resolves denials, and staff attendance is recorded."
+covers = ["R11"]
+after = [{ epic = 9, needs = "subscription status, end dates, vouchers" }, { epic = 10, needs = "edge snapshot sync and decision mode from S-1" }, { epic = 4, needs = "LicenceChanged events and zone capability flags for the snapshot" }]
+
+[[epic]]
+id = 12
+slug = "epic-leave"
+title = "Leave (freeze) (EPIC-08)"
+description = "Members apply for and cancel leave by OTP, the gate denies and offers cancellation during active leave, and extensions follow days absent."
+covers = ["R12"]
+after = [{ epic = 9, needs = "extension ledger" }, { epic = 11, needs = "EntryDeniedOnLeave and zone rules" }, { epic = 5, needs = "OTP proof" }]
+
+[[epic]]
+id = 13
+slug = "epic-member-pwa"
+title = "Member portal PWA – MVP scope (EPIC-18)"
+description = "A member installs the branded PWA and uses dynamic QR entry, plan and wallet status, leave, bookings, payments, invoices and their own data."
+covers = ["R13"]
+after = [{ epic = 6, needs = "customer and consent APIs" }, { epic = 9, needs = "plan status" }, { epic = 8, needs = "online payment" }, { epic = 12, needs = "leave apply/cancel API (FR-473)" }, { epic = 11, needs = "dynamic QR verification (FR-471) and attendance history" }]
+
+[[epic]]
+id = 14
+slug = "epic-reports-dashboard"
+title = "Reporting and dashboards – MVP scope (EPIC-17)"
+description = "The Owner dashboard and the MVP report set run from event-fed read models, filter and export, and reconcile with source ledgers."
+covers = ["R14"]
+after = [{ epic = 9, needs = "subscription events" }, { epic = 11, needs = "entry events" }, { epic = 8, needs = "payment and invoice events" }, { epic = 12, needs = "leave and extension events (FR-442)" }]
+
+[[epic]]
+id = 15
+slug = "epic-thermal"
+title = "Thermal facilities (EPIC-11)"
+description = "Members book sauna and steam seats, enter with entitlement and a valid declaration, timers alert at the limit, and attendants keep hygiene logs and incidents; it also delivers the thermal slices of the member PWA (R13, FR-474) and of reports (R14, FR-446)."
+covers = ["R15", "R13", "R14"]
+after = [{ epic = 11, needs = "thermal zone decisions" }, { epic = 9, needs = "thermal entitlements" }, { epic = 12, needs = "LeaveActivated to flag bookings inside leave" }]
+
+[[epic]]
+id = 16
+slug = "epic-arena-booking"
+title = "Sports arena set-up and booking (EPIC-12)"
+description = "Arena managers configure sports, units, layouts and rate cards, and members, guests and PAYG players book with atomic holds, correct prices and cancellation rules; it also delivers the arena slices of the member PWA and booking widget (R13, FR-474, FR-480) and of reports (R14, FR-447)."
+covers = ["R16", "R13", "R14"]
+after = [{ epic = 7, needs = "rate cards and customer types" }, { epic = 8, needs = "checkout and refunds" }, { epic = 11, needs = "arena-zone booking check-in" }, { epic = 15, needs = "zone-rule extension pattern in libs/access-rules (shared change)" }]
+
+[[epic]]
+id = 17
+slug = "epic-pool-safety"
+title = "Pool booking with safety gate (EPIC-14a)"
+description = "Pool lanes and sessions are bookable only while lifeguard bands and water quality allow, and the lifeguard can stop entries or close the pool; it also delivers the pool report slice (R14, FR-448)."
+covers = ["R17", "R14"]
+after = [{ epic = 16, needs = "unit/leaf booking engine" }, { epic = 11, needs = "pool-zone decisions" }]
+
+[[epic]]
+id = 18
+slug = "epic-arena-advanced"
+title = "Arena split payment, recurring and block bookings, hour packs, rentals, open play (EPIC-13)"
+description = "Organisers split payment, book recurring and block slots, use hour packs and rent equipment (Release 1.5)."
+covers = ["R18"]
+after = [{ epic = 16, needs = "booking engine and holds" }]
+
+[[epic]]
+id = 19
+slug = "epic-lessons-academies"
+title = "Swim lessons and academies (EPIC-14b)"
+description = "Coaches run batches and lessons on block bookings with attendance and progress for parents (Release 1.5)."
+covers = ["R19"]
+after = [{ epic = 17, needs = "pool sessions" }, { epic = 18, needs = "block bookings" }]
+
+[[epic]]
+id = 20
+slug = "epic-spa"
+title = "Spa line (EPIC-15)"
+description = "Spa clients book therapist, room and equipment atomically, including couples and itineraries, with intake, deposits, packages, gift cards, POS and commission (Release 1.5)."
+covers = ["R20"]
+after = [{ epic = 9, needs = "packages and entitlements" }, { epic = 8, needs = "deposits, POS checkout" }, { epic = 15, needs = "thermal seats for itineraries" }]
+
+[[epic]]
+id = 21
+slug = "epic-crm-retention"
+title = "CRM and retention (EPIC-16)"
+description = "Staff manage leads and trials, see at-risk tiers and run consent-safe campaigns and call lists (Release 1.5)."
+covers = ["R21"]
+after = [{ epic = 6, needs = "customers and consents" }, { epic = 5, needs = "campaign messaging" }, { epic = 11, needs = "EntryAllowed events and trial-pass QR access" }]
+
+[[epic]]
+id = 22
+slug = "epic-advanced-analytics"
+title = "Advanced analytics and P&L (EPIC-17b)"
+description = "Owners see branch P&L, cohorts, LTV and cross-sell reports (Release 1.5)."
+covers = ["R22"]
+after = [{ epic = 14, needs = "read-model pipeline" }]
+
+[[epic]]
+id = 23
+slug = "epic-second-device-brand"
+title = "Second device brand (EPIC-21)"
+description = "A second terminal brand (Suprema or Matrix, by pilot demand) works through the adapter (Release 1.5)."
+covers = ["R23"]
+after = [{ epic = 10, needs = "adapter SPI and edge" }]
+
+[[epic]]
+id = 24
+slug = "epic-licence-ops-corporate"
+title = "Licence dashboard, self-service upgrade and corporate accounts (EPIC-22)"
+description = "The vendor sees licences and usage on a dashboard, Owners upgrade themselves, and corporate accounts get contract rates and monthly invoices (Release 1.5)."
+covers = ["R24"]
+after = [{ epic = 4, needs = "licensing model" }, { epic = 18, needs = "block and recurring bookings for corporate contracts" }]
+
+[[epic]]
+id = 25
+slug = "epic-integrations-phase2"
+title = "Integrations and Phase 2 items (EPIC-19)"
+description = "Phase 2 integrations listed under PRD EPIC-19 (aggregators, PMS, IoT, accounting, reseller hierarchy) are delivered."
+covers = ["R25"]
+after = [{ epic = 20, needs = "spa for hotel PMS" }, { epic = 18, needs = "arena channels" }, { epic = 19, needs = "academies for tournaments (FR-358)" }, { epic = 21, needs = "CRM for lead forms and churn model (FR-408, FR-409)" }, { epic = 23, needs = "adapter pattern for Hikvision and app face check-in (FR-203, FR-213)" }, { epic = 24, needs = "licence ops for native licence invoicing and resellers (FR-018, FR-019)" }]
