@@ -1,0 +1,78 @@
+# Story breakdown of epic-identity-rbac-audit. Table order is build order.
+
+[[entry]]
+id = 1
+type = "spike"
+title = "Keycloak Organizations hold 1,000 tenants and 100k users"
+description = "Load-test one realm in the dev environment with 1,000 organisations and 100k users using a stub OTP, and confirm the organisation claim in tokens (spike S-2 part 1)."
+verify = "Login p95 < 1 s at the target load and the token carries the tenant id; result written into ADR-007 Notes."
+covers = ["R6"]
+after = ["1.5", "1.6"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Staff sign in with MFA and see only their locations"
+description = "Staff log in through the gateway with MFA where required and a configurable idle timeout (default 30 min), pick a location of the seeded tenant, and every query is limited to their locations with PII masked unless permitted."
+verify = "A Manager of location A cannot read location B or another tenant's data (404), an Owner without MFA is forced to enrol, an idle session ends after the configured time, and masked fields unmask only with the permission."
+covers = ["R1", "R2"]
+after = [1, "1.4"]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md SCR-SH-01, SCR-SH-02, SCR-SH-06", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Owner builds custom roles and every endpoint enforces permission"
+description = "Default roles from PRD §7 are seeded per tenant (on the seeded tenant now, on TenantCreated later), the Owner clones and edits roles in Settings, and every endpoint checks permission and scope with default deny."
+verify = "The ArchUnit rule fails an endpoint without an authorisation annotation, and a negative test per seeded role passes."
+covers = ["R2"]
+after = [2]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md SCR-SE-08, SCR-SE-09", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Above-limit requests go to approval and nobody approves their own"
+description = "Approval limits per role create tasks in the approvals inbox, the next role approves or rejects with a comment, self-approval is refused, and Owner self-approval needs a mandatory reason and appears in the weekly summary."
+verify = "Using the sample approvable action from the test harness, a Manager's request above the configured limit appears in the Owner's inbox, the Manager cannot approve it, the Owner's self-approval demands a reason, and each decision is in the audit log."
+covers = ["R3"]
+after = [3, 5]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-SH-04", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Every sensitive action is in a tamper-evident audit log"
+description = "Modules publish auditable events into a per-tenant hash-chained, append-only log with pseudonymous ids, Owners search and export it, and the daily verification job alerts on tampering."
+verify = "Editing an audit row directly breaks verification and raises an alert within 1 h; an Owner exports a filtered audit range."
+covers = ["R4"]
+after = [2, "1.6"]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md SCR-SE-14", "design — docs/design/DESIGN.md", "architecture — docs/architecture.md §8.2 Audit"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Platform support access is time-boxed and visible to the Owner"
+description = "A Platform Admin requests tenant access through the API (console screen arrives with 4.1), the Owner approves it in the approvals inbox, access is limited to ≤ 24 h with emergency break-glass, expires automatically, and every action is audited and shown to the Owner."
+verify = "Access works only after Owner approval, stops at expiry, and the Owner sees every support action in the audit log."
+covers = ["R5"]
+after = [4, 5]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-SH-04, SCR-SE-14", "design — docs/design/DESIGN.md"]
+refine = true

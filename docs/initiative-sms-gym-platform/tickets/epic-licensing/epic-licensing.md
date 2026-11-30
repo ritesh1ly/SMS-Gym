@@ -4,9 +4,9 @@ title: "Platform packaging and licensing (EPIC-20)"
 parent: initiative-sms-gym-platform
 covers: ["R4"]
 sources: [docs/initiative-sms-gym-platform/initiative-sms-gym-platform.md, docs/prd.md]
-companions: []
+companions: [docs/architecture.md, docs/ux-spec.md, docs/design/DESIGN.md]
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -19,6 +19,21 @@ The vendor licenses lines and add-ons per location, and every API, menu and job 
 ## Outcome
 
 The vendor can sell Gym, Spa and Arena separately per location, and the product shows and allows exactly what was sold.
+
+## Requirements
+
+- R1 (parent R4; FR-001, FR-002, FR-003, FR-014): Platform Admin maintains the product catalogue and assigns audited per-location licences for lines and add-ons in the platform console.
+- R2 (parent R4; FR-005, FR-006, FR-013, NFR-064): Every API, menu, job and handler applies the three-gate rule, the Owner enables licensed capabilities per location, and changes apply within 5 minutes.
+- R3 (parent R4; FR-004, FR-007, FR-008, FR-011): Licence states (trial to terminated) restrict the back office as specified but never block paid entry, safety functions or data.
+- R4 (parent R4; FR-009, FR-010, FR-012): Usage is metered daily per location, tier thresholds alert, and usage exports to the licence billing tool.
+- R5 (parent R4; FR-015): A terminated tenant can export its data within the window before deletion.
+- R6 (parent R3; FR-029): The Owner onboards a location through a wizard showing only licensed steps.
+- R7 (parent R4; PRD §10.2, SM-30–SM-35): Licence and capability analytics events are emitted.
+
+## Constraints
+
+- C2, C4, C10, C12 (parent constraints)
+- ADR-013 (capability gate), ADR-017 (platform console on separate host).
 
 ## Done when
 
@@ -44,3 +59,8 @@ The vendor can sell Gym, Spa and Arena separately per location, and the product 
 
 - Waits on epic 2 because: platform roles and audit
 - Waits on epic 3 because: tenants, locations, facilities and capability enablement storage
+- Decision (2026-11-30): no prd-epic needed – PRD FRs, architecture and the system UX spec settle this epic (PRD judgment gate).
+- Decision (2026-11-30): stories sized to the build prompt Part D limit (≤ 3 days, vertical slice) rather than BMAD's 1–3 chunky stories; each still verifiable end to end.
+- Decision (2026-11-30): 4.1 waits on 2.3, 2.5 and 3.1; 4.2 on 3.2; 4.6 on 3.3. Metering and export are contributor interfaces that later epics plug into (each later epic adds its contributor).
+- Decision (2026-11-30): story split approved by the product owner.
+- Decision (2026-11-30): epic-level UX (ux-epic) and architecture (arch-epic) passes declined by the product owner; the system UX spec and architecture/ADRs settle this epic.

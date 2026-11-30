@@ -1,0 +1,78 @@
+# Story breakdown of epic-licensing. Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A Platform Admin licenses a location for Gym and Thermal"
+description = "The platform console on its own host lets a Platform Admin maintain the product catalogue, create tenants and contracts, assign audited per-location licences, and see support-access requests from 2.6; the shared licence analytics-event emitter is set up here."
+verify = "In the console, licensing 'Andheri' for Gym M-tier + Thermal shows on that location, the change is in the audit log, a licence.changed analytics event is emitted, and a pending support request is visible."
+covers = ["R1", "R7"]
+after = ["2.3", "2.5", "3.1"]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md SCR-PC-01, SCR-PC-02, SCR-PC-03, SCR-PC-05, SCR-PC-06", "design — docs/design/DESIGN.md", "architecture — docs/adr/ADR-017-platform-console-host.md"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A capability appears only where it is licensed, enabled and configured"
+description = "CapabilityGate guards APIs, jobs and handlers, the navigation manifest drives menus, the Owner toggles licensed capabilities on the Capabilities page, and changes apply within 5 minutes."
+verify = "With Arena unlicensed at Thane, arena menus are hidden and arena APIs return capability-not-available; licensing it and enabling it shows a set-up card until a unit exists; the ArchUnit rule fails an unannotated controller."
+covers = ["R2", "R7"]
+after = [1, "3.2"]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md §2.4, SCR-SE-04", "design — docs/design/DESIGN.md", "architecture — docs/architecture.md §6.8"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Licence states restrict the back office but never paid members or safety"
+description = "The licence lifecycle moves through trial, active, grace, restricted, suspended and terminated on schedule or by override, with Owner banners, exemptions for paid entry, safety and payments, and a licence.changed event per transition."
+verify = "Using the test capability set (a normal write endpoint, a @CapabilityExempt(SAFETY) endpoint and a payments-exempt endpoint), Restricted refuses the normal write and allows the exempt ones, Suspended still allows the safety one, and each transition is audited and emitted as an event."
+covers = ["R3", "R7"]
+after = [2]
+hitl = false
+risk = "high"
+references = ["design — docs/ux-spec.md §2.4 licence banners", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Usage is metered, tier limits alert, and usage exports for billing"
+description = "A usage-meter interface lets each module contribute daily counts (later epics plug in members, rooms, units, devices, messages), Owners and Platform Sales are alerted at 90% and 100% of a tier, and a CSV/API export feeds the billing tool."
+verify = "A test contributor reporting 451 of 500 for a location triggers the 90% alert, and the export contains that location's daily usage."
+covers = ["R4", "R7"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-PC-04, SCR-SE-04", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A terminated tenant exports its data before deletion"
+description = "On termination the Owner can run an export through a data-export interface that each module contributes to (later epics add members, subscriptions, invoices, bookings) during the export window, after which non-retained data is deleted."
+verify = "A terminated test tenant downloads an export containing every registered contributor's data on day 1, and its data is gone after the window except records marked legally retained."
+covers = ["R5"]
+after = [3]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "The Owner onboards a location with a wizard showing only licensed steps"
+description = "The onboarding wizard walks hours, facilities, capabilities, plans placeholder, staff and devices, showing only steps for what the location is licensed for."
+verify = "A location licensed only for Gym shows no arena or spa steps, and finishing the wizard marks the location ready."
+covers = ["R6"]
+after = [2, "3.3"]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md UJ-09, SCR-SE-13", "design — docs/design/DESIGN.md"]
+refine = true

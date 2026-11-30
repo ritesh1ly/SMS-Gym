@@ -1,0 +1,52 @@
+# Story breakdown of epic-tenant-config. Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Owner sets up the tenant and its locations"
+description = "The Owner edits tenant profile, branding and GSTINs and creates locations with time zone, opening hours, holidays and 24×7 flag; BusinessCalendar answers local dates and hours for other modules."
+verify = "Two locations in different time zones give different business dates for the same instant, and holidays show on the location calendar."
+covers = ["R1"]
+after = ["2.3", "2.5"]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-SE-01, SCR-SE-02", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "The Owner adds facilities and zones with confirmed safety capacities"
+description = "Facilities (gym floor, rooms, thermal, arena, pool) and zones are added per location, and a facility with a safety capacity cannot open until the Owner confirms it."
+verify = "A new sauna stays 'unconfirmed – cannot open' until the Owner confirms capacity, and the confirmation is audited."
+covers = ["R2"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-SE-03", "design — docs/design/DESIGN.md"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Owner changes a policy from a date and sees where each value comes from"
+description = "The PRD §6 configuration catalogue is seeded, values are set at the allowed levels with validation and an effective date, and the resolver shows the effective value and its level."
+verify = "Setting min leave days 21 for a plan-level scope from next month shows 14 (tenant) today and 21 after the date; an invalid value is rejected with a field message; each change is in the audit log."
+covers = ["R3"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["design — docs/ux-spec.md SCR-SE-07", "design — docs/design/DESIGN.md", "prd — docs/prd.md §6"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Sales can demo a seeded tenant with locations, facilities and policies"
+description = "A repeatable demo-tenant seed with anonymised data creates locations, facilities, zones and configuration values for demos and tests."
+verify = "Running the seed on an empty environment gives a demo tenant whose locations, facilities and policies show correctly in Settings."
+covers = ["R4"]
+after = [2, 3]
+hitl = false
+risk = "low"
+refine = true

@@ -107,3 +107,5 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 - Decision (2026-11-30): online sign-up FR-403 (MVP, Must) moves into epic 6 (R6) from the CRM range; product owner chose "use your picks".
 - Decision (2026-11-30): trial-to-paid target SM-33 is deferred to Release 1.5 with trial passes (R21); MVP scope unchanged; product owner chose "use your picks".
 - Open question: ADR-019 (dynamic QR scheme) must be written before epic 10 starts, not in epic 11 – architect, fresh chat with bmad-agent-architect.
+- Decision (2026-11-30): onboarding wizard FR-029 is delivered by epic-licensing (steps depend on licences); member OTP sign-in FR-050 is completed in epic-members-consent.
+- Decision (2026-11-30): until real provisioning exists, a seeded dev tenant from epic-engineering-foundation 1.4 is used; platform tenant creation is in epic-licensing 4.1.

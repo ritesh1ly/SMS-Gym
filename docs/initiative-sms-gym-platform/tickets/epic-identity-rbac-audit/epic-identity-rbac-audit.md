@@ -4,9 +4,9 @@ title: "Identity, RBAC and audit (EPIC-01)"
 parent: initiative-sms-gym-platform
 covers: ["R2"]
 sources: [docs/initiative-sms-gym-platform/initiative-sms-gym-platform.md, docs/prd.md]
-companions: []
+companions: [docs/architecture.md, docs/ux-spec.md, docs/design/DESIGN.md]
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -19,6 +19,20 @@ Staff sign in with MFA where required, act only within their permissions, locati
 ## Outcome
 
 Staff can only do what their role, locations and limits allow, and the Owner can prove who did what.
+
+## Requirements
+
+- R1 (parent R2; FR-040, FR-041, FR-050 partial): Staff sign in with unique accounts, MFA where required, and configurable session timeout; member OTP sign-in is completed in epic-members-consent.
+- R2 (parent R2; FR-042, FR-043, FR-046): Permissions are atomic, bundled in seeded and custom roles, scoped to locations, default-deny, with PII masked unless permitted.
+- R3 (parent R2; FR-044, FR-045): Above-limit requests create approvals for the next role up, and nobody approves their own request.
+- R4 (parent R2; FR-047, FR-048, FR-051): Every sensitive action lands in an append-only, hash-chained audit log that Owners search and export, with a tamper alert.
+- R5 (parent R2; FR-049): Platform support access is requested, approved by the Owner, time-boxed and fully audited.
+- R6 (parent R2; readiness S-2 part 1): Keycloak Organizations are proven at 1,000 organisations / 100k users.
+
+## Constraints
+
+- C4, C10, C12, C13 (parent constraints)
+- Permission catalogue and role defaults: PRD §7 (ADR-007: permissions live in identity-access, not Keycloak).
 
 ## Done when
 
@@ -43,3 +57,9 @@ Staff can only do what their role, locations and limits allow, and the Owner can
 ## Notes
 
 - Waits on epic 1 because: monorepo, CI gates, Keycloak realm, modulith skeleton, gateway login (S-3, S-5)
+- Decision (2026-11-30): no prd-epic needed – PRD FRs, architecture and the system UX spec settle this epic (PRD judgment gate).
+- Decision (2026-11-30): stories sized to the build prompt Part D limit (≤ 3 days, vertical slice) rather than BMAD's 1–3 chunky stories; each still verifiable end to end.
+- Decision (2026-11-30): entries wait on 1.4 (seeded tenant), 1.5 (gateway login) and 1.6 (dev environment, alerting) for their checks.
+- Decision (2026-11-30): approval verification uses a sample approvable action until goodwill (epic 9) exists; the support-access console screen comes from 4.1.
+- Decision (2026-11-30): story split approved by the product owner.
+- Decision (2026-11-30): epic-level UX (ux-epic) and architecture (arch-epic) passes declined by the product owner; the system UX spec and architecture/ADRs settle this epic.

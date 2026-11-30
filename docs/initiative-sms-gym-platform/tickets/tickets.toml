@@ -31,7 +31,7 @@ slug = "epic-licensing"
 title = "Platform packaging and licensing (EPIC-20)"
 description = "The vendor licenses lines and add-ons per location, and every API, menu and job obeys the three-gate rule and licence states; edge snapshots apply licence changes from epic 11."
 covers = ["R4"]
-after = [{ epic = 2, needs = "platform roles and audit" }, { epic = 3, needs = "tenants, locations, facilities and capability enablement storage" }]
+after = [{ epic = 2, needs = "platform roles and audit" }, { epic = 3, needs = "tenant profile, locations and facilities (capability enablement storage is built in epic 4)" }]
 
 [[epic]]
 id = 5
