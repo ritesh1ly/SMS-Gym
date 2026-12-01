@@ -4,7 +4,7 @@
 |---|---|
 | Document | UX / front-end specification (BMAD Phase 2 – Planning) |
 | Author | Sally (BMAD UX Designer agent) |
-| Date | 30 Nov 2026 · Version 0.1 – Draft for review |
+| Date | 30 Nov 2026 · Version 0.1 – **Approved** by the product owner on 1 Dec 2026 ("I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3"); open questions UXQ-1..7 stay open |
 | Inputs | [prd.md](prd.md) v0.1 · [project-brief.md](project-brief.md) · [product-packaging-and-licensing.md](product-packaging-and-licensing.md) · [research/technical-research.md](research/technical-research.md) |
 | Design tokens | [design/DESIGN.md](design/DESIGN.md) (machine-readable tokens for the `ui` package) |
 | Conventions | Screen IDs `SCR-<zone>-nn`; journeys `UJ-nn`; UX requirements `UXR-nn`. FR/NFR IDs refer to the PRD. **ASSUMPTION** marks anything not settled in the PRD. |

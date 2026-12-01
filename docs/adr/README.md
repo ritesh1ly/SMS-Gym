@@ -16,11 +16,11 @@ Format: MADR-style. Status values: Proposed · Accepted · Superseded · Depreca
 | [ADR-010](ADR-010-money-and-time.md) | Money in paise; data-driven tax; business dates per location | Proposed |
 | [ADR-011](ADR-011-reporting-store.md) | Reporting: event-fed read models in PostgreSQL | Proposed |
 | [ADR-012](ADR-012-api-versioning-contract-first.md) | REST /api/v1, OpenAPI 3.1 contract-first, RFC 9457 errors | Proposed |
-| [ADR-013](ADR-013-licensing-capability-gate.md) | Licensing and the three-gate capability check | Proposed |
+| [ADR-013](ADR-013-licensing-capability-gate.md) | Licensing and the three-gate capability check | Accepted |
 | [ADR-014](ADR-014-reservations-exclusion-constraints.md) | Reservations via PostgreSQL exclusion constraints | Proposed |
-| [ADR-015](ADR-015-valkey.md) | Valkey instead of Redis | Proposed |
+| [ADR-015](ADR-015-valkey.md) | Valkey instead of Redis | Accepted |
 | [ADR-016](ADR-016-cloud-region-residency.md) | Cloud provider, India regions and data residency | Superseded by ADR-020 |
-| [ADR-017](ADR-017-platform-console-host.md) | Platform console as a separate zone and host | Proposed |
+| [ADR-017](ADR-017-platform-console-host.md) | Platform console as a separate zone and host | Accepted |
 | [ADR-018](ADR-018-no-shared-server-cache-tenant-data.md) | No Next.js server caching of tenant or user data | Proposed |
 | [ADR-020](ADR-020-tomcat-nginx-vm-deployment.md) | Deployment on Tomcat and Nginx VMs at a local Indian provider (no Kubernetes) | Accepted (PO-DIR-02) |
 | [ADR-021](ADR-021-backend-hosted-session-no-gateway.md) | No separate gateway – backend hosts login and sessions behind Nginx | Accepted |

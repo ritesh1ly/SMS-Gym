@@ -5,8 +5,8 @@
 | Document | PRD (BMAD Phase 2 – Planning) |
 | Author | John (BMAD PM agent) |
 | Date | 30 Nov 2026 |
-| Version | 0.1 – Draft for review |
-| Status | **Draft.** Open gaps have not been signed off, so this PRD uses the proposed defaults from Phase 1. Each is marked **ASSUMPTION** with its GAP/LQ ID. |
+| Version | 0.1 – **Approved** by the product owner on 1 Dec 2026 ("I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3") |
+| Status | **Approved v0.1 (1 Dec 2026).** The proposed defaults it uses for open gaps (marked **ASSUMPTION** with their GAP/LQ ID) are accepted with it; open items in §12 stay open. Later directions PO-DIR-02 (ADR-020/021) override any deployment detail. |
 | Inputs | [brd.md](brd.md) (BRD v3.0) · [project-brief.md](project-brief.md) · [requirements-gaps.md](requirements-gaps.md) · [product-packaging-and-licensing.md](product-packaging-and-licensing.md) · [domain-glossary.md](domain-glossary.md) · [research/technical-research.md](research/technical-research.md) |
 | Next | UX spec (`bmad-agent-ux-designer`) → Architecture (`bmad-agent-architect`) |
 

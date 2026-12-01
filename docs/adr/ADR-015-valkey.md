@@ -2,7 +2,7 @@
 
 | Item | Detail |
 |---|---|
-| Status | Proposed |
+| Status | Accepted – product owner, 1 Dec 2026 ("I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3") |
 | Date | 30 Nov 2026 |
 | Deciders | Architect (draft) · to be confirmed by tech lead and product owner |
 | Trace | Build prompt Part A (Redis); research H-8 |

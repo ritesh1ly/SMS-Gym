@@ -976,11 +976,11 @@ Messaging (WhatsApp/SMS) and payment-gateway fees are pass-through (NFR-081) and
 | [ADR-010](adr/ADR-010-money-and-time.md) | Money in paise; data-driven tax; business dates per location | Proposed |
 | [ADR-011](adr/ADR-011-reporting-store.md) | Reporting: event-fed read models in PostgreSQL | Proposed |
 | [ADR-012](adr/ADR-012-api-versioning-contract-first.md) | REST /api/v1, OpenAPI contract-first, RFC 9457 | Proposed |
-| [ADR-013](adr/ADR-013-licensing-capability-gate.md) | Licensing and the three-gate capability check | Proposed |
+| [ADR-013](adr/ADR-013-licensing-capability-gate.md) | Licensing and the three-gate capability check | Accepted |
 | [ADR-014](adr/ADR-014-reservations-exclusion-constraints.md) | Reservations via PostgreSQL exclusion constraints | Proposed |
-| [ADR-015](adr/ADR-015-valkey.md) | Valkey instead of Redis | Proposed |
+| [ADR-015](adr/ADR-015-valkey.md) | Valkey instead of Redis | Accepted |
 | [ADR-016](adr/ADR-016-cloud-region-residency.md) | Cloud, India regions and data residency | Superseded by ADR-020 |
-| [ADR-017](adr/ADR-017-platform-console-host.md) | Platform console as a separate zone and host | Proposed |
+| [ADR-017](adr/ADR-017-platform-console-host.md) | Platform console as a separate zone and host | Accepted |
 | [ADR-018](adr/ADR-018-no-shared-server-cache-tenant-data.md) | No Next.js server caching of tenant or user data | Proposed |
 | [ADR-020](adr/ADR-020-tomcat-nginx-vm-deployment.md) | Deployment on Tomcat and Nginx VMs at a local Indian provider | Accepted (PO-DIR-02) |
 | [ADR-021](adr/ADR-021-backend-hosted-session-no-gateway.md) | No separate gateway – backend hosts login and sessions behind Nginx | Accepted |

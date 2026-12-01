@@ -48,9 +48,9 @@ If unsure, run the `bmad` skill (help / router).
 - [x] BRD converted to `docs/brd.md`
 - [x] Phase 1 – Analysis (draft 30 Nov 2026: project-brief, domain-glossary, requirements-gaps,
       research/technical-research, product-packaging-and-licensing) – **awaiting owner sign-off**
-- [x] Phase 2a – PRD draft v0.1 ([docs/prd.md](docs/prd.md), 30 Nov 2026) – **awaiting owner sign-off of §2 decisions and §12 open items**
-- [x] Phase 2b – UX spec draft v0.1 ([docs/ux-spec.md](docs/ux-spec.md) + [docs/design/DESIGN.md](docs/design/DESIGN.md), 30 Nov 2026) – **awaiting review (open UXQ-1..7)**
-- [x] Phase 3 – Architecture v0.1 ([docs/architecture.md](docs/architecture.md)), ADR-001..018 ([docs/adr/](docs/adr/)),
-      readiness check ([docs/implementation-readiness.md](docs/implementation-readiness.md)) = **CONCERNS**:
-      PRD/UX approval + build-prompt deviations DEV-1..3 (backend-hosted session behind Nginx – ADR-021, Valkey, licensing/platform-console) pending
-- [x] Phase 4 (started) – BMAD ticket tree docs/initiative-sms-gym-platform: 25 epics; epics 1–4 refined with 22 approved stories (306 criteria). Next: bmad-build per ready story (fresh chat, max 4 in parallel)
+- [x] Phase 2a – PRD v0.1 ([docs/prd.md](docs/prd.md)) – **approved 1 Dec 2026**; §12 open items still open
+- [x] Phase 2b – UX spec v0.1 ([docs/ux-spec.md](docs/ux-spec.md) + [docs/design/DESIGN.md](docs/design/DESIGN.md)) – **approved 1 Dec 2026**; UXQ-1..7 still open
+- [x] Phase 3 – Architecture v0.2 ([docs/architecture.md](docs/architecture.md)), ADR-001..021 ([docs/adr/](docs/adr/)),
+      readiness check ([docs/implementation-readiness.md](docs/implementation-readiness.md)): PRD/UX and DEV-1..3 **approved 1 Dec 2026**;
+      remaining gates: local toolchain, Indian VM provider (stories 1.2/1.6), spikes
+- [x] Phase 4 (started) – BMAD ticket tree docs/initiative-sms-gym-platform: 25 epics; epics 1–4 refined with 22 approved stories. Ready to start: 1.1 (backend login spike) and 1.3 (CI). Build with bmad-build-auto in THIS folder (no worktrees – _bmad is git-ignored), max 4 in parallel
