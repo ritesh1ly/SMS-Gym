@@ -14,7 +14,7 @@ risk: high
 
 ## Description
 
-The Spring Modulith application gets its shared kernel and two sample modules, and CI proves the rules every later module must follow: module boundaries, domain purity, per-module Flyway migrations and tenant isolation through RLS and the tenant context. This fills in the Modulith verify and ArchUnit checks wired in story 3. It also ships a seeded dev tenant with two locations, which epics 2–3 use until real provisioning exists (epic-tenant-config, epic-licensing).
+The Spring Modulith application gets its shared kernel and two sample modules, and CI proves the rules every later module must follow: module boundaries, domain purity, per-module Flyway migrations and tenant isolation through RLS and the tenant context, all tested against a real PostgreSQL 18 (embedded or installed natively, per ADR-020). This fills in the Modulith verify and ArchUnit checks wired in story 3. It also ships a seeded dev tenant with two locations, which epics 2–3 use until real provisioning exists (epic-tenant-config, epic-licensing).
 
 ## Requirements
 
@@ -61,7 +61,7 @@ The Spring Modulith application gets its shared kernel and two sample modules, a
    **Then** row-level security is enabled and forced on it with the tenant policy, without the migration author writing the policy.
 
 9. **A cross-tenant read returns zero rows** (R2)
-   **Given** rows for tenant T1 and tenant T2 in a sample module table, in PostgreSQL started by Testcontainers
+   **Given** rows for tenant T1 and tenant T2 in a sample module table, in a real PostgreSQL 18 (embedded or locally installed)
    **When** a transaction with tenant context T1 reads the table, including by a T2 row's ID
    **Then** it returns only T1 rows, and zero rows for the T2 ID.
 
@@ -100,7 +100,7 @@ The Spring Modulith application gets its shared kernel and two sample modules, a
 16. **One module boots alone in a module test** (R2)
     **Given** a module test for sample module A
     **When** it runs
-    **Then** only module A and the shared kernel start, against PostgreSQL in Testcontainers, not an in-memory database.
+    **Then** only module A and the shared kernel start, against embedded PostgreSQL 18, not an in-memory database.
 
 17. **An N+1 query fails the test** (R2)
     **Given** a sample request that loads a list and lazily loads a child per row
@@ -115,16 +115,27 @@ The Spring Modulith application gets its shared kernel and two sample modules, a
 
 19. **The seed never reaches production** (R2)
     **Given** the production profile
-    **When** the application starts and migrations run
+    **When** the migrations run as the pre-deploy step and the application starts
     **Then** the dev seed does not run.
+
+20. **Migrations do not run at application start-up** (R2)
+    **Given** a database with a pending module migration
+    **When** the application starts without the migration step
+    **Then** the migration is still pending
+    **And** the same migrations applied by the separate migration step bring the schema up to date.
+
+21. **Integration tests use the locally installed services** (R2)
+    **Given** a developer machine or CI runner with PostgreSQL 18 installed natively
+    **When** the RLS and cross-tenant tests of criteria 9–13 run outside a module test
+    **Then** they run against that installation, not an in-memory database.
 
 ## Constraints
 
-- Pins per technical research §1: Spring Boot 4.2.x, Spring Modulith 2.2.x (JDBC event publication registry, `ARCHIVE` completion mode per architecture §4.1), PostgreSQL 18 (or 17 per spike S-4), Flyway as managed by Boot 4.2, JDK ≥ 25.0.5.1 equivalent.
+- Pins per technical research §1: Spring Boot 4.2.x, Spring Modulith 2.2.x (JDBC event publication registry, `ARCHIVE` completion mode per architecture §4.1), PostgreSQL 18 (or 17 per spike S-4), Flyway as managed by Boot 4.2 but disabled at start-up (ADR-020), JDK ≥ 25.0.5.1 equivalent.
 - NFR-023: zero cross-tenant access, enforced in the API and in RLS, with automated cross-tenant tests in CI that include cache keys.
 - NFR-070: Modulith verification and architecture tests pass on every build; no cross-module table access.
 - Table conventions per architecture §5.1 for the sample tables: UUIDv7 keys, `tenant_id` not null, indexes lead with `tenant_id`, audit columns, `version` for optimistic locking.
-- Testcontainers for PostgreSQL in every database test; no in-memory database (architecture §12.2).
+- Real PostgreSQL in every database test: embedded PostgreSQL 18 for module tests, a natively installed PostgreSQL 18 for integration tests; no in-memory database (ADR-020 Decision 10, architecture §12.2).
 
 ## Boundaries
 
@@ -134,11 +145,13 @@ The Spring Modulith application gets its shared kernel and two sample modules, a
 - Authorisation roles and permissions belong to epic-identity-rbac-audit; the sample modules only need the rule that an annotation is present.
 - Business modules beyond the two samples belong to their epics.
 - Cross-tenant platform jobs with the `app_platform` role are out; no such job exists yet.
+- Touch point: native test services in CI — installed in story 3; this story adds the embedded PostgreSQL base for module tests.
 
 ## References
 
 - parent — docs/initiative-sms-gym-platform/tickets/epic-engineering-foundation/epic-engineering-foundation.md, Requirements R2; Notes (seeded dev tenant decision)
-- architecture — docs/architecture.md, §4.1 (baseline), §4.2 (module anatomy), §4.3 (boundary verification), §5.1 (table conventions), §5.2 (RLS and tenant context), §9 (N+1 detector), §12.2 (coding standards)
+- architecture — docs/architecture.md, §4.1 (baseline), §4.2 (module anatomy), §4.3 (boundary verification), §5.1 (table conventions), §5.2 (RLS and tenant context), §9 (N+1 detector), §11.3 (migrations), §12.1 (test-support library), §12.2 (coding standards)
+- architecture — docs/adr/ADR-020-tomcat-nginx-vm-deployment.md, Decision 1 (Flyway as a pre-deploy step), 10 (native test services)
 - architecture — docs/adr/ADR-001-modular-monolith.md
 - architecture — docs/adr/ADR-002-module-boundaries.md
 - architecture — docs/adr/ADR-003-multi-tenancy-rls.md
@@ -151,6 +164,7 @@ The Spring Modulith application gets its shared kernel and two sample modules, a
 
 - Open question: what do the two sample modules model — throwaway samples, or the first slices of real modules (for example tenant-config and audit)?
 - Open question: does the seed include staff users with roles and location assignments for story 5, or only the tenant and its two locations?
-- Extra check: a CI test reads the database catalogue and fails if any table with a `tenant_id` column lacks enabled and forced RLS.
+- Open question: does embedded PostgreSQL 18 run on Windows developer machines and the CI runner, or do module tests also need the local install?
+- Extra check: a CI test reads the database catalogue and fails if any table with a `tenant_id` column lacks enabled and forced RLS; it runs against both the embedded and the locally installed PostgreSQL.
 - Test levels: unit · module (@ApplicationModuleTest) · contract · e2e · load as applicable.
 - Definition of Done: build prompt Part D (epic constraint C12).

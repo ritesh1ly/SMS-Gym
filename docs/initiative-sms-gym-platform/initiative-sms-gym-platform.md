@@ -93,9 +93,9 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 
 - Assumption: PRD decisions D-01–D-23 and packaging decisions P-01–P-09 are used as defaults until the product owner signs off (PRD §2, §12).
 - Assumption: one team of about 8 engineers in 2-week sprints (PRD §8.3).
-- Open question: PRD v0.1 and UX spec v0.1 approval, and acknowledgement of build-prompt deviations DEV-1–DEV-3 (Spring Cloud Gateway BFF, Valkey, licensing/platform console); no story may start until settled (readiness §5) – product owner.
+- Open question: PRD v0.1 and UX spec v0.1 approval, and acknowledgement of build-prompt deviations DEV-1–DEV-3 (backend-hosted session behind Nginx instead of Auth.js – ADR-021, Valkey, licensing/platform console); no story may start until settled (readiness §5) – product owner.
 - Open question: licence price book and tier bands (LQ-1) – product owner; waits: R4 pricing data, NFR-080 check.
-- Open question: cloud provider and account (ADR-016) – product owner; waits: R1 infrastructure.
+- Open question: which Indian VM provider and account (ADR-020) – product owner; waits: R1 infrastructure (spike S-4, dev environment).
 - Open question: local pool lifeguard ratios and water-quality limits (Q21) – pilot tenant; waits: R17 go-live.
 - Open question: legal review (DPDP consent, minors, erasure vs audit, credit wallet/PPI, merchant of record) and tax adviser review (SACs, GST timing) – business; waits: R6, R8 go-live.
 - Decision (2026-11-30): epic split adopted from PRD §8.1 and approved by the product owner.
@@ -110,3 +110,8 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 - Decision (2026-11-30): onboarding wizard FR-029 is delivered by epic-licensing (steps depend on licences); member OTP sign-in FR-050 is completed in epic-members-consent.
 - Decision (2026-11-30): until real provisioning exists, a seeded dev tenant from epic-engineering-foundation 1.4 is used; platform tenant creation is in epic-licensing 4.1.
 - Decision (2026-11-30): all 22 Refined Stories of epics 1–4 approved as written by the product owner; story Open question lines are answered during each build or in one product session; the behaviour-changing ones (support access 24 h vs 72 h, safety after termination, first-location creator, termination scope, sign-in lockout, hours across midnight, back-dated policies, Argo CD vs Helm, LQ-1, LQ-7) must be settled before the story that holds them starts.
+- Decision (2026-12-01): PO-DIR-02 – backend WARs on Tomcat 11, frontend Next.js servers behind Nginx (reverse proxy), Linux VMs at a local Indian provider, no Kubernetes; local dev uses Tomcat 11.0.27 and Nginx 1.30.5 on Windows (ADR-020, supersedes ADR-016).
+- Decision (2026-12-01): no Docker and no Kubernetes for now – native installs everywhere, native test services instead of Testcontainers (ADR-020).
+- Decision (2026-12-01): database is PostgreSQL with the pgvector extension (ADR-020).
+- Decision (2026-12-01): pgvector removed for now – plain PostgreSQL 18 (supersedes the earlier pgvector decision).
+- Decision (2026-12-01): no separate gateway – Nginx reverse-proxies the frontend straight to the backend, which hosts OIDC login and sessions (ADR-021, supersedes ADR-006).

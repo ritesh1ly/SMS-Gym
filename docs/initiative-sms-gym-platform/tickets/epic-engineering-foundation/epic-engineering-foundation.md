@@ -24,8 +24,8 @@ Every later epic builds on a working pipeline, skeleton and decided stack instea
 
 - R1 (parent R1; PRD Part H, arch §12.1): The monorepo builds backend, gateway, edge, simulator and zones, and CI blocks a merge on any failed build, test, Modulith verify, ArchUnit, Sonar gate or Part E security scan.
 - R2 (parent R1; arch §4.2–4.3, §5.2, ADR-001–003): The modulith skeleton enforces module boundaries, domain purity and tenant isolation (RLS + tenant context) with automated tests.
-- R3 (parent R1; arch §7.1–7.2, ADR-005/006, readiness S-3, S-5): A staff user signs in once through the gateway BFF and moves between two zones with the session validated server-side.
-- R4 (parent R1; arch §9, §11, ADR-016, readiness S-4): Main deploys to a dev environment in an India region with traces, metrics, logs and dashboards.
+- R3 (parent R1; arch §7.1–7.2, ADR-005, ADR-021, readiness S-3, S-5): A staff user signs in once through Nginx and the backend-hosted session and moves between two zones with the session validated server-side.
+- R4 (parent R1; arch §9, §11, ADR-020, readiness S-4): Main deploys WARs to Tomcat and zones behind Nginx on dev VMs at the Indian provider, with traces, metrics, logs and dashboards.
 - R5 (parent R1; arch §8.1, §12.2): A threat model and coding standards exist and are referenced by the PR template.
 - R6 (parent R1 Done when; NFR-012, NFR-027): Before GA an external pen test passes and a DR drill meets RPO ≤ 1 h / RTO ≤ 4 h.
 
@@ -38,7 +38,7 @@ Every later epic builds on a working pipeline, skeleton and decided stack instea
 
 - CI runs build, tests, Modulith verify, ArchUnit, contract tests, Sonar gate and all Part E security scans on every PR, and blocks merge on failure.
 - The modulith skeleton, gateway (BFF) and shell zone deploy to dev with OIDC login against Keycloak and a cross-zone navigation working.
-- Spikes S-3 (gateway + 2 zones + SSE), S-4 (managed PostgreSQL 18/Valkey in India regions) and S-5 (Spring Cloud Gateway on Boot 4.2) have recorded results and any ADR updates.
+- Spikes S-3 (Nginx + backend session + 2 zones + SSE), S-4 (self-managed PostgreSQL 18 HA, Valkey, storage and Vault on the Indian provider) and S-5 (backend OIDC login and sessions as a WAR on Tomcat 11 behind Nginx) have recorded results and any ADR updates.
 - Threat model (docs/security/threat-model.md) and coding standards (docs/standards/) exist.
 - Before GA: external pen test passed and DR drill meets RPO ≤ 1 h / RTO ≤ 4 h (owned here as the platform hardening gate).
 
@@ -63,3 +63,7 @@ Every later epic builds on a working pipeline, skeleton and decided stack instea
 - Decision (2026-11-30): 1.4 ships a seeded dev tenant with two locations so epics 2–3 can run before real provisioning (tenant-config 3.1, platform console 4.1).
 - Decision (2026-11-30): story split approved by the product owner.
 - Decision (2026-11-30): epic-level UX (ux-epic) and architecture (arch-epic) passes declined by the product owner; the system UX spec and architecture/ADRs settle this epic.
+- Decision (2026-12-01): REPLAN for PO-DIR-02 / ADR-020 before any story started – entries 1, 2, 3, 5 and 6 rewritten for Tomcat WARs, Nginx routing and VMs; their stories are back to refined: false until the product owner re-approves.
+- Decision (2026-12-01): no Docker/Kubernetes and PostgreSQL + pgvector (ADR-020) – entry 4 is also rewritten and back to refined: false.
+- Decision (2026-12-01): no separate gateway (ADR-021) and plain PostgreSQL (pgvector removed) – entries 1, 3, 5 and 6 rewritten again.
+- Decision (2026-12-01): the six rewritten foundation stories (ADR-020/021, no Docker/Kubernetes, plain PostgreSQL) approved by the product owner ("approve foundation stories").

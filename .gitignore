@@ -1,0 +1,8 @@
+debug.log
+node_modules/
+.DS_Store
+.env
+.env.*
+.claude/settings.local.json
+_bmad*
+.claude*
