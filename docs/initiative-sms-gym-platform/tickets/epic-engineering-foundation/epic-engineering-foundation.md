@@ -24,7 +24,7 @@ Every later epic builds on a working pipeline, skeleton and decided stack instea
 
 - R1 (parent R1; PRD Part H, arch §12.1): The monorepo builds backend, gateway, edge, simulator and zones, and CI blocks a merge on any failed build, test, Modulith verify, ArchUnit, Sonar gate or Part E security scan.
 - R2 (parent R1; arch §4.2–4.3, §5.2, ADR-001–003): The modulith skeleton enforces module boundaries, domain purity and tenant isolation (RLS + tenant context) with automated tests.
-- R3 (parent R1; arch §7.1–7.2, ADR-005, ADR-021, readiness S-3, S-5): A staff user signs in once through Nginx and the backend-hosted session and moves between two zones with the session validated server-side.
+- R3 (parent R1; arch §7.1–7.2, ADR-005, ADR-021, ADR-023, readiness S-3, S-5): A staff user signs in once through Nginx and the backend-owned sign-in and session (no Keycloak for now) and moves between two zones with the session validated server-side.
 - R4 (parent R1; arch §9, §11, ADR-022): Main deploys core.war to the local PC's Tomcat 11 and the zones behind its Nginx with local scripts, with logs and metrics viewable locally.
 - R5 (parent R1; arch §8.1, §12.2): A threat model and coding standards exist and are referenced by the PR template.
 - R6 (parent R1 Done when; NFR-012, NFR-027): Before GA an external pen test passes and a DR drill meets RPO ≤ 1 h / RTO ≤ 4 h.
@@ -70,3 +70,5 @@ Every later epic builds on a working pipeline, skeleton and decided stack instea
 - Decision (2026-12-01): PO-DIR-03 / ADR-022 – no VMs. Entry 2 (provider spike S-4) is parked until production hosting is chosen; entry 6 is re-targeted to the local PC and back to refined: false until re-approved.
 - Parked: entry 2 – spike S-4 on provider VMs – waits for a production-hosting decision (ADR-020 deferred).
 - Decision (2026-12-01): story 6 re-targeted to the local PC (ADR-022) approved by the product owner ("approve 1.6").
+- Decision (2026-12-01): PO-DIR-04 / ADR-023 – no Keycloak, no TLS, no Valkey; entries 1, 5 and 6 rewritten again and back to refined: false until re-approved.
+- Decision (2026-12-01): entries 1, 5 and 6 rewritten for ADR-023 approved by the product owner ("approve the 4 stories"); lockout, password-policy and sign-in-name values stay placeholders until settled during the build.

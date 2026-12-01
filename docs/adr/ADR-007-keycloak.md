@@ -2,7 +2,7 @@
 
 | Item | Detail |
 |---|---|
-| Status | Proposed – SPIKE S-2 |
+| Status | Deferred by ADR-023 (1 Dec 2026, PO-DIR-04: no Keycloak for now) – revisit in the end refactor |
 | Date | 30 Nov 2026 |
 | Deciders | Architect (draft) · to be confirmed by tech lead and product owner |
 | Trace | Build prompt Part A; FR-040–041, FR-050; research §1.5 |

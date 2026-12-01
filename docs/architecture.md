@@ -13,6 +13,8 @@
 
 ---
 
+> **Current simplifications (ADR-023, PO-DIR-04, 1 Dec 2026) – refactor before any network or production use:** no Keycloak (the backend owns sign-in: staff passwords in PostgreSQL with Argon2id, member mobile OTP), no TLS (Nginx plain HTTP on 127.0.0.1 only), no Valkey (sessions in PostgreSQL via Spring Session JDBC, in-process caches and rate limits), MFA deferred. Where the text below mentions Keycloak, TLS, `__Host-` cookies or Valkey, read it as the target design for the end refactor.
+
 ## 1. Architectural drivers
 
 | # | Driver | Source | Architectural response |
@@ -972,7 +974,7 @@ Messaging (WhatsApp/SMS) and payment-gateway fees are pass-through (NFR-081) and
 | [ADR-004](adr/ADR-004-events-outbox-broker.md) | Domain events via Modulith outbox; no broker in MVP | Proposed |
 | [ADR-005](adr/ADR-005-nextjs-multi-zones.md) | Next.js multi-zones instead of Module Federation | Proposed |
 | [ADR-006](adr/ADR-006-bff-auth.md) | BFF on Spring Cloud Gateway instead of Auth.js | Superseded by ADR-021 |
-| [ADR-007](adr/ADR-007-keycloak.md) | Keycloak realms, organisations and member OTP login | Proposed |
+| [ADR-007](adr/ADR-007-keycloak.md) | Keycloak realms, organisations and member OTP login | Deferred (ADR-023) |
 | [ADR-008](adr/ADR-008-biometric-matching-on-device.md) | Biometric matching on-device; no templates in the cloud | Proposed |
 | [ADR-009](adr/ADR-009-edge-gateway-offline.md) | Edge gateway, access snapshot and decision modes | Proposed – SPIKE S-1 |
 | [ADR-010](adr/ADR-010-money-and-time.md) | Money in paise; data-driven tax; business dates per location | Proposed |
@@ -980,13 +982,14 @@ Messaging (WhatsApp/SMS) and payment-gateway fees are pass-through (NFR-081) and
 | [ADR-012](adr/ADR-012-api-versioning-contract-first.md) | REST /api/v1, OpenAPI contract-first, RFC 9457 | Proposed |
 | [ADR-013](adr/ADR-013-licensing-capability-gate.md) | Licensing and the three-gate capability check | Accepted |
 | [ADR-014](adr/ADR-014-reservations-exclusion-constraints.md) | Reservations via PostgreSQL exclusion constraints | Proposed |
-| [ADR-015](adr/ADR-015-valkey.md) | Valkey instead of Redis | Accepted |
+| [ADR-015](adr/ADR-015-valkey.md) | Valkey instead of Redis | Deferred (ADR-023) |
 | [ADR-016](adr/ADR-016-cloud-region-residency.md) | Cloud, India regions and data residency | Superseded by ADR-020 |
 | [ADR-017](adr/ADR-017-platform-console-host.md) | Platform console as a separate zone and host | Accepted |
 | [ADR-018](adr/ADR-018-no-shared-server-cache-tenant-data.md) | No Next.js server caching of tenant or user data | Proposed |
 | [ADR-020](adr/ADR-020-tomcat-nginx-vm-deployment.md) | Deployment on Tomcat and Nginx VMs at a local Indian provider | Accepted (PO-DIR-02) |
 | [ADR-021](adr/ADR-021-backend-hosted-session-no-gateway.md) | No separate gateway – backend hosts login and sessions behind Nginx | Accepted |
 | [ADR-022](adr/ADR-022-local-pc-deployment-for-now.md) | Deploy to the product owner's local PC for now – no VMs | Accepted (PO-DIR-03) |
+| [ADR-023](adr/ADR-023-no-keycloak-no-tls-for-now.md) | No Keycloak, no TLS and no Valkey for now – backend-owned login on localhost | Accepted (PO-DIR-04) |
 
 ---
 

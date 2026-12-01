@@ -15,11 +15,11 @@ refine = true
 [[entry]]
 id = 2
 type = "story"
-title = "Staff sign in with MFA and see only their locations"
-description = "Staff log in through the gateway with MFA where required and a configurable idle timeout (default 30 min), pick a location of the seeded tenant, and every query is limited to their locations with PII masked unless permitted."
-verify = "A Manager of location A cannot read location B or another tenant's data (404), an Owner without MFA is forced to enrol, an idle session ends after the configured time, and masked fields unmask only with the permission."
+title = "Staff sign in and see only their locations"
+description = "Staff sign in with their own account (password in PostgreSQL, lockout after repeated failures) and a configurable idle timeout (default 30 min), pick a location of the seeded tenant, and every query is limited to their locations with PII masked unless permitted; MFA is deferred (ADR-023)."
+verify = "A Manager of location A cannot read location B or another tenant's data (404), repeated wrong passwords lock the account, an idle session ends after the configured time, and masked fields unmask only with the permission."
 covers = ["R1", "R2"]
-after = [1, "1.4"]
+after = ["1.4", "1.5"]
 hitl = false
 risk = "high"
 references = ["design — docs/ux-spec.md SCR-SH-01, SCR-SH-02, SCR-SH-06", "design — docs/design/DESIGN.md"]

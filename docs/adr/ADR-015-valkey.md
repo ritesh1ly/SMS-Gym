@@ -2,7 +2,7 @@
 
 | Item | Detail |
 |---|---|
-| Status | Accepted – product owner, 1 Dec 2026 ("I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3") |
+| Status | Deferred by ADR-023 (1 Dec 2026, product owner: "no valkey") – Valkey stays the choice when a shared cache returns; was accepted 1 Dec 2026 |
 | Date | 30 Nov 2026 |
 | Deciders | Architect (draft) · to be confirmed by tech lead and product owner |
 | Trace | Build prompt Part A (Redis); research H-8 |

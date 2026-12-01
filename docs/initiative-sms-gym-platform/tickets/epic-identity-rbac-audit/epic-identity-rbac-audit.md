@@ -22,7 +22,7 @@ Staff can only do what their role, locations and limits allow, and the Owner can
 
 ## Requirements
 
-- R1 (parent R2; FR-040, FR-041, FR-050 partial): Staff sign in with unique accounts, MFA where required, and configurable session timeout; member OTP sign-in is completed in epic-members-consent.
+- R1 (parent R2; FR-040, FR-050 partial; FR-041 MFA deferred by ADR-023): Staff sign in with unique accounts, backend-owned passwords with lockout, and configurable session timeout; member OTP sign-in is completed in epic-members-consent.
 - R2 (parent R2; FR-042, FR-043, FR-046): Permissions are atomic, bundled in seeded and custom roles, scoped to locations, default-deny, with PII masked unless permitted.
 - R3 (parent R2; FR-044, FR-045): Above-limit requests create approvals for the next role up, and nobody approves their own request.
 - R4 (parent R2; FR-047, FR-048, FR-051): Every sensitive action lands in an append-only, hash-chained audit log that Owners search and export, with a tamper alert.
@@ -63,3 +63,6 @@ Staff can only do what their role, locations and limits allow, and the Owner can
 - Decision (2026-11-30): approval verification uses a sample approvable action until goodwill (epic 9) exists; the support-access console screen comes from 4.1.
 - Decision (2026-11-30): story split approved by the product owner.
 - Decision (2026-11-30): epic-level UX (ux-epic) and architecture (arch-epic) passes declined by the product owner; the system UX spec and architecture/ADRs settle this epic.
+- Decision (2026-12-01): PO-DIR-04 / ADR-023 – no Keycloak: entry 1 (Keycloak Organizations spike, R6) is parked; entry 2 drops MFA (DEV-4) and now waits on 1.4 and 1.5; it is back to refined: false until re-approved.
+- Parked: R6 and entry 1 – Keycloak scale spike – until the identity-provider decision in the end refactor.
+- Decision (2026-12-01): entry 2 rewritten without MFA (ADR-023) approved by the product owner ("approve the 4 stories"); lockout, password policy, sign-in name, passkeys and account recovery are open and settled during the build.

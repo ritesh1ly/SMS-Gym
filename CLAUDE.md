@@ -19,6 +19,8 @@ Greenfield multi-tenant SaaS built with the BMAD Method (v7, installed as skills
   (native installs; native test services instead of Testcontainers). Database: **plain PostgreSQL 18** (no pgvector for now).
   **No separate gateway** (ADR-021): Nginx reverse-proxies the zones and the backend; the backend hosts OIDC login and sessions.
   **PO-DIR-03 (ADR-022): no VMs for now – deploy only to this PC** with local PowerShell scripts.
+  **PO-DIR-04 (ADR-023): no Keycloak, no TLS, no Valkey for now** – backend-owned login, sessions in PostgreSQL,
+  Nginx HTTP on 127.0.0.1 only, MFA deferred; refactor at the end before any network/production use.
   Local runtime on this machine: Tomcat 11.0.27 at `C:\Users\user\apache-tomcat-11.0.27`,
   Nginx 1.30.5 at `C:\Users\user\nginx-1.30.5`.
 - `_bmad*` and `.claude*` are git-ignored (local only): BMAD build agents must run in this working folder, not a separate git worktree.

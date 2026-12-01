@@ -116,3 +116,5 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 - Decision (2026-12-01): no separate gateway – Nginx reverse-proxies the frontend straight to the backend, which hosts OIDC login and sessions (ADR-021, supersedes ADR-006).
 - Decision (2026-12-01): the product owner approved PRD v0.1, UX spec v0.1 and build-prompt deviations DEV-1–DEV-3 in their own words: "I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3".
 - Decision (2026-12-01): PO-DIR-03 – no VMs for now; deploy to the product owner's local PC (Tomcat 11.0.27 + Nginx 1.30.5) with local scripts (ADR-022).
+- Decision (2026-12-01): PO-DIR-04 – no Keycloak, no TLS certificates and no Valkey for now; backend-owned login (staff passwords, member OTP), sessions in PostgreSQL, Nginx on 127.0.0.1 only; refactor at the end if required (ADR-023).
+- Decision (2026-12-01): DEV-4 – MFA (FR-041, PRD Must) deferred with Keycloak; go-live blocker until restored.
