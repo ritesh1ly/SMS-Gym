@@ -94,7 +94,7 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 - Assumption: PRD decisions D-01–D-23 and packaging decisions P-01–P-09 are used as defaults until the product owner signs off (PRD §2, §12).
 - Assumption: one team of about 8 engineers in 2-week sprints (PRD §8.3).
 - Open question: licence price book and tier bands (LQ-1) – product owner; waits: R4 pricing data, NFR-080 check.
-- Open question: which Indian VM provider and account (ADR-020) – product owner; waits: R1 infrastructure (spike S-4, dev environment).
+- Parked: production hosting (Indian VM provider, ADR-020) – deferred by PO-DIR-03; production-only Done-when checks (99.5%, RPO/RTO, load tests, pen test on production) wait for it.
 - Open question: local pool lifeguard ratios and water-quality limits (Q21) – pilot tenant; waits: R17 go-live.
 - Open question: legal review (DPDP consent, minors, erasure vs audit, credit wallet/PPI, merchant of record) and tax adviser review (SACs, GST timing) – business; waits: R6, R8 go-live.
 - Decision (2026-11-30): epic split adopted from PRD §8.1 and approved by the product owner.
@@ -115,3 +115,4 @@ Owners of gyms, spas and sports venues in India stop revenue leakage at the door
 - Decision (2026-12-01): pgvector removed for now – plain PostgreSQL 18 (supersedes the earlier pgvector decision).
 - Decision (2026-12-01): no separate gateway – Nginx reverse-proxies the frontend straight to the backend, which hosts OIDC login and sessions (ADR-021, supersedes ADR-006).
 - Decision (2026-12-01): the product owner approved PRD v0.1, UX spec v0.1 and build-prompt deviations DEV-1–DEV-3 in their own words: "I approve PRD v0.1, UX v0.1 and DEV-1 to DEV-3".
+- Decision (2026-12-01): PO-DIR-03 – no VMs for now; deploy to the product owner's local PC (Tomcat 11.0.27 + Nginx 1.30.5) with local scripts (ADR-022).

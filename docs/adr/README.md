@@ -24,3 +24,4 @@ Format: MADR-style. Status values: Proposed · Accepted · Superseded · Depreca
 | [ADR-018](ADR-018-no-shared-server-cache-tenant-data.md) | No Next.js server caching of tenant or user data | Proposed |
 | [ADR-020](ADR-020-tomcat-nginx-vm-deployment.md) | Deployment on Tomcat and Nginx VMs at a local Indian provider (no Kubernetes) | Accepted (PO-DIR-02) |
 | [ADR-021](ADR-021-backend-hosted-session-no-gateway.md) | No separate gateway – backend hosts login and sessions behind Nginx | Accepted |
+| [ADR-022](ADR-022-local-pc-deployment-for-now.md) | Deploy to the product owner's local PC for now – no VMs | Accepted (PO-DIR-03) |

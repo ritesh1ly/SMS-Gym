@@ -86,3 +86,5 @@ Build prompt Part A and architecture v0.1 assumed Docker + Kubernetes + Helm on 
 - **Still open (product owner):** which Indian provider, and whether it offers S3-compatible storage with object lock and a Terraform provider.
 
 > **Amended 1 Dec 2026 (ADR-021):** there is no separate gateway. Decision items 2 and 3 now read: Nginx routes `/api`, `/auth` and `/edge` straight to `core.war`, and `auth_request` calls the backend's `/auth/session`. The gateway VM tier and `gateway.war` are removed.
+
+> **Amended 1 Dec 2026 (ADR-022, PO-DIR-03):** no VMs for now. The only deployment target is the product owner's local PC (Tomcat 11.0.27 + Nginx 1.30.5). The VM topology, Ansible, provider and DR site in this ADR are deferred until production hosting is chosen.

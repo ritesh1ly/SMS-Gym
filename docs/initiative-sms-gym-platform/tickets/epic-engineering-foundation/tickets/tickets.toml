@@ -65,12 +65,11 @@ refine = true
 [[entry]]
 id = 6
 type = "story"
-title = "Main deploys to the dev VMs with full observability"
-description = "Ansible installs the dev VMs natively (Nginx, Tomcat, Node zones, PostgreSQL, Valkey, Keycloak, Vault, observability) at the Indian provider, and every merge deploys signed WARs and zone builds with traces, metrics, logs and Grafana dashboards. A person provides the provider account and credentials."
-verify = "A merge to main appears in dev within 30 minutes and one request is visible end to end in Tempo with logs and metrics."
+title = "Main deploys to the local PC Tomcat and Nginx"
+description = "A local PowerShell deploy builds core.war and the zones, installs the WAR into the local Tomcat 11.0.27 and the zones behind the local Nginx 1.30.5 with hardened configuration, and shows the app's health, logs and metrics locally."
+verify = "Running the deploy script on the PC serves the shell zone and /api health through Nginx on https://localhost, the Tomcat manager and example apps are gone, and a second run with no changes leaves the PC unchanged."
 covers = ["R4"]
-after = [2, 5]
-hitl = true
+after = [5]
+hitl = false
 risk = "medium"
-unknown = "Which Indian VM provider and account do we use (ADR-020)?"
 refine = true

@@ -802,6 +802,8 @@ flowchart LR
 
 ## 11. Deployment and operations
 
+> **Current target (ADR-022, PO-DIR-03, 1 Dec 2026):** no VMs for now. Everything deploys to the product owner's local Windows PC – `core.war` on Tomcat 11.0.27 (`C:\Users\user\apache-tomcat-11.0.27`) and Nginx 1.30.5 (`C:\Users\user\nginx-1.30.5`) in front of the Next.js zones – using local PowerShell deploy scripts. §11.2–11.5 below describe the **deferred** production design (ADR-020) for when hosting is chosen.
+
 ### 11.1 Environments
 
 | Env | Purpose | Data | Deploy |
@@ -984,6 +986,7 @@ Messaging (WhatsApp/SMS) and payment-gateway fees are pass-through (NFR-081) and
 | [ADR-018](adr/ADR-018-no-shared-server-cache-tenant-data.md) | No Next.js server caching of tenant or user data | Proposed |
 | [ADR-020](adr/ADR-020-tomcat-nginx-vm-deployment.md) | Deployment on Tomcat and Nginx VMs at a local Indian provider | Accepted (PO-DIR-02) |
 | [ADR-021](adr/ADR-021-backend-hosted-session-no-gateway.md) | No separate gateway – backend hosts login and sessions behind Nginx | Accepted |
+| [ADR-022](adr/ADR-022-local-pc-deployment-for-now.md) | Deploy to the product owner's local PC for now – no VMs | Accepted (PO-DIR-03) |
 
 ---
 
